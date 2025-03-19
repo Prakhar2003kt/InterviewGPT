@@ -1,3 +1,4 @@
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -8,6 +9,15 @@ const nextConfig = {
       },
     ],
   },
+  webpack: (config) => {
+    return config;
+  },
+  async headers() {
+    return [];
+  },
+  server: {
+    host: '0.0.0.0',
+  },
 };
 
-module.exports = nextConfig
+module.exports = nextConfig;
