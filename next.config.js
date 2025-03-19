@@ -15,9 +15,11 @@ const nextConfig = {
   async headers() {
     return [];
   },
-  server: {
-    host: '0.0.0.0',
+  experimental: {
+    serverMinification: false,
   },
+  hostname: '0.0.0.0',
+  port: 3000
 };
 
 module.exports = nextConfig;
