@@ -94,17 +94,14 @@ const Chat: React.FC<ChatProps> = ({ initialText, interviewData }) => {
 
     const messageToSend = [...aiMessages, {role: 'user', content: message }];
 
-    const response = await fetchAIResponse({
-      messages: messageToSend, 
-      setMessage: (msg) => setChatMessages(messages => 
-        [...messages.slice(0, messages.length-1), {
-          author: aiAuthor,
-          text: msg,
-          type: 'text',
-          timestamp: +new Date()
-        }]
-      )
-    });
+    const response = await getCohereResponse(messageToSend);
+    
+    setChatMessages(messages => [...messages, {
+      author: aiAuthor,
+      text: response,
+      type: 'text',
+      timestamp: +new Date()
+    }]);
     setAiMessages(messages => [...messages, {role: 'user', content: message }, {role: 'assistant', content: response }]);
   }
 
