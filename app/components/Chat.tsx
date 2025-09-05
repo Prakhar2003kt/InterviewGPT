@@ -5,7 +5,6 @@ import { fetchAIResponse } from '../utils/fetchAIResponse';
 import Image from 'next/image';
 import MarkdownRenderer from './MarkdownRenderer';
 import { getPrompt } from '../utils/getPrompt';
-import { getCohereResponse } from '../utils/cohere';
 
 type ChatProps = {
   initialText?: string;
@@ -95,15 +94,37 @@ const Chat: React.FC<ChatProps> = ({ initialText, interviewData }) => {
 
     const messageToSend = [...aiMessages, {role: 'user', content: message }];
 
-    const response = await getCohereResponse(messageToSend);
-    
-    setChatMessages(messages => [...messages, {
-      author: aiAuthor,
-      text: response,
-      type: 'text',
-      timestamp: +new Date()
-    }]);
-    setAiMessages(messages => [...messages, {role: 'user', content: message }, {role: 'assistant', content: response }]);
+    try {
+      const response = await fetchAIResponse({
+        messages: messageToSend,
+        setMessage: (msg) => {
+          setChatMessages(prevMessages => {
+            const newMessages = [...prevMessages];
+            newMessages[newMessages.length - 1] = {
+              author: aiAuthor,
+              text: msg,
+              type: 'text',
+              timestamp: +new Date()
+            };
+            return newMessages;
+          });
+        }
+      });
+      
+      setAiMessages(messages => [...messages, {role: 'user', content: message }, {role: 'assistant', content: response }]);
+    } catch (error) {
+      console.error('Chat error:', error);
+      setChatMessages(prevMessages => {
+        const newMessages = [...prevMessages];
+        newMessages[newMessages.length - 1] = {
+          author: aiAuthor,
+          text: 'Sorry, I encountered an error. Please try again.',
+          type: 'text',
+          timestamp: +new Date()
+        };
+        return newMessages;
+      });
+    }
   }
 
   const renderResponse = () => {
