@@ -10,7 +10,7 @@ export async function getCohereResponse(messages: any[]) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        "model": "openai/gpt-oss-120b:free",
+        "model": "meta-llama/llama-3.2-3b-instruct:free",
         "messages": messages.map(msg => ({
           role: msg.role,
           content: msg.content
