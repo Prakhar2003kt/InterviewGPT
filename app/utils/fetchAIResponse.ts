@@ -1,3 +1,4 @@
+
 type Message = {
   role: string;
   content: string;
@@ -9,32 +10,41 @@ type Props = {
 }
 
 export async function fetchAIResponse({messages, setMessage}: Props){
-  const response = await fetch(`/api/chat`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ messages }),
-  });
+  try {
+    const response = await fetch(`/api/chat`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ messages }),
+    });
 
-  if (!response.body) {
-    throw new Error('No response body');
-  }
-
-  const reader = response.body.getReader();
-  let chunks = [];
-
-  const decoder = new TextDecoder('utf-8');
-  let text = '';
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-    chunks.push(value);
-    text = chunks.map(chunk => decoder.decode(chunk)).join('');
-    setMessage(text);
-  }
 
-  return text;
+    if (!response.body) {
+      throw new Error('No response body');
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder('utf-8');
+    let text = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      
+      const chunk = decoder.decode(value, { stream: true });
+      text = chunk; // Use the latest chunk as it contains the cumulative text
+      setMessage(text);
+    }
+
+    return text;
+  } catch (error) {
+    console.error('fetchAIResponse error:', error);
+    throw error;
+  }
 }
