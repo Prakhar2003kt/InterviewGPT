@@ -1,22 +1,22 @@
 
-import { CohereClient } from 'cohere-ai';
-
-const cohere = new CohereClient({
-  token: process.env.COHERE_API_KEY!
-});
-
 export async function getCohereResponse(messages: any[]) {
-  const messageHistory = messages.map(msg => ({
-    role: msg.role,
-    message: msg.content
-  }));
-
-  const response = await cohere.chat({
-    message: messageHistory[messageHistory.length - 1].message,
-    chatHistory: messageHistory.slice(0, -1),
-    model: 'command',
-    temperature: 0.7,
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${process.env.OPENROUTER_API_KEY}`,
+      "HTTP-Referer": "https://interviewgpt-repl.com",
+      "X-Title": "InterviewGPT",
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      "model": "openai/gpt-oss-120b:free",
+      "messages": messages.map(msg => ({
+        role: msg.role,
+        content: msg.content
+      }))
+    })
   });
 
-  return response.text;
+  const data = await response.json();
+  return data.choices[0].message.content;
 }

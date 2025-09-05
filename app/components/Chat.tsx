@@ -5,6 +5,7 @@ import { fetchAIResponse } from '../utils/fetchAIResponse';
 import Image from 'next/image';
 import MarkdownRenderer from './MarkdownRenderer';
 import { getPrompt } from '../utils/getPrompt';
+import { getCohereResponse } from '../utils/cohere';
 
 type ChatProps = {
   initialText?: string;
