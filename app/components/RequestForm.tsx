@@ -30,7 +30,7 @@ const RequestForm: React.FC<Props> = ({interviewData, setInterviewData, setIsLoa
   const readResume = async (pdfFile: File | undefined) => {    
     const pdfjs = await import('pdfjs-dist');
     pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
-    
+
     if (!pdfFile) return;
 
     const reader = new FileReader();

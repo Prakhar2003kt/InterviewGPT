@@ -1,31 +1,44 @@
+
 # InterviewGPT
 
-This chatbot will help you prepare for your next behavioral interview! Just upload your resume pdf and let Bob The Interview start asking you questions.
+A chatbot application to help users prepare for behavioral interviews. Upload your resume PDF and get personalized interview questions based on job descriptions.
 
-This project is built using Nextjs. It utilizes the Llama 3 70B model for chat completion. The resume pdf is handled by PDF.js which extracts all the text from the document.
-
-<img src="interviewgpt-demo.gif" alt="app demo" width=600>
-
-## Author
-
-This project is built by The Codebender [𝕏](https://twitter.com/ZaurbekStark)/[YouTube](https://www.youtube.com/@thecodebendermaster)
+This project is built using Next.js and utilizes AI for chat completion. The resume PDF is processed using PDF.js to extract text content.
 
 ## Getting Started
 
-First, duplicate the `.env` file into a new file named `.env.local`.  Update the dummy values: OpenAI and [ScrapingAnt](https://app.scrapingant.com/dashboard) keys.
+First, create a `.env.local` file with your API keys:
 
-The first time you are running this project, you will need to install the dependencies. Run this command in your terminal:
-
-```bash
-yarn
+```
+OPENROUTER_API_KEY=your_api_key_here
 ```
 
-To start the app, run:
+Install the dependencies:
+
+```bash
+yarn install
+```
+
+To start the development server:
 
 ```bash
 yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
+
+- PDF resume upload and text extraction
+- Job description input
+- Interview type selection
+- AI-powered interview questions
+- Interactive chat interface
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- PDF.js
+- Tailwind CSS
